@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZORIX — 贴身的高级感 | 内衣品牌</title>
+<meta name="description" content="ZORIX 内衣，以极简设计与亲肤材质，重新定义日常舒适。看得见的品质，穿得见的自信。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f2;
+  --bg-2:#f2ece2;
+  --ink:#2c2721;
+  --ink-soft:#6f665b;
+  --accent:#b07a63;
+  --accent-deep:#8f5e49;
+  --line:#e4dcd0;
+  --white:#fffdfa;
+  --serif:"Cormorant Garamond","Songti SC","STSong",serif;
+  --sans:"Inter",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.container{width:min(1240px,90vw);margin:0 auto}
+.serif{font-family:var(--serif)}
+
+/* ---------- announcement ---------- */
+.announce{background:var(--ink);color:#f7f1e8;font-size:12px;letter-spacing:.14em;text-align:center;padding:10px 20px;font-weight:300}
+.announce span{margin:0 18px;display:inline-block}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{font-family:var(--serif);font-size:34px;font-weight:600;letter-spacing:.22em;line-height:1;padding-left:.22em}
+.logo b{color:var(--accent);font-weight:600}
+.nav-links{display:flex;gap:44px;font-size:13px;letter-spacing:.1em}
+.nav-links a{position:relative;padding:6px 0;transition:color .3s}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:22px}
+.bag{font-size:12px;letter-spacing:.1em;border:1px solid var(--ink);padding:9px 20px;border-radius:40px;transition:.3s;cursor:pointer}
+.bag:hover{background:var(--ink);color:var(--bg)}
+.menu-btn{display:none;background:none;border:none;cursor:pointer;width:26px;height:18px;position:relative}
+.menu-btn span{position:absolute;left:0;width:100%;height:1.5px;background:var(--ink);transition:.3s}
+.menu-btn span:nth-child(1){top:3px}.menu-btn span:nth-child(2){top:9px}.menu-btn span:nth-child(3){top:15px}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:660px;position:relative}
+.hero-copy{padding:80px 6vw 70px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.eyebrow{font-size:11px;letter-spacing:.38em;color:var(--accent);text-transform:uppercase;margin-bottom:26px;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:38px;height:1px;background:var(--accent)}
+.hero h1{font-family:var(--serif);font-size:clamp(58px,7.5vw,104px);font-weight:500;line-height:.98;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--accent);font-weight:400}
+.hero-desc{margin-top:30px;max-width:400px;color:var(--ink-soft);font-size:15px;line-height:1.9}
+.hero-actions{margin-top:40px;display:flex;align-items:center;gap:28px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;font-size:12px;letter-spacing:.14em;padding:16px 34px;border-radius:40px;transition:.3s;border:none;cursor:pointer}
+.btn:hover{background:var(--accent-deep);transform:translateY(-2px)}
+.btn .arw{font-size:16px;transition:transform .3s}
+.btn:hover .arw{transform:translateX(4px)}
+.btn-ghost{background:transparent;color:var(--ink);border-bottom:1px solid var(--ink);border-radius:0;padding:8px 2px}
+.btn-ghost:hover{background:none;color:var(--accent);border-color:var(--accent);transform:none}
+.hero-meta{position:absolute;bottom:34px;left:6vw;font-size:11px;letter-spacing:.18em;color:var(--ink-soft)}
+.hero-img{position:relative;overflow:hidden;background:var(--bg-2)}
+.hero-img img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.hero-img:hover img{transform:scale(1.03)}
+.brand-stamp{position:absolute;right:26px;bottom:26px;background:var(--white);padding:14px 22px;font-family:var(--serif);font-size:20px;letter-spacing:.2em;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0}
+.marquee-in{display:flex;gap:60px;white-space:nowrap;animation:scroll 26s linear infinite;width:max-content}
+.marquee span{font-family:var(--serif);font-size:22px;letter-spacing:.16em;color:var(--ink-soft);display:flex;align-items:center;gap:60px}
+.marquee span::after{content:"✦";color:var(--accent);font-size:14px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- section head ---------- */
+.section{padding:110px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 64px}
+.sec-head .eyebrow{justify-content:center}
+.sec-head h2{font-family:var(--serif);font-size:clamp(44px,5vw,68px);font-weight:500;line-height:1.08}
+.sec-head h2 em{font-style:italic;color:var(--accent)}
+.sec-head p{color:var(--ink-soft);font-size:14px;margin-top:18px}
+
+/* ---------- products ---------- */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{group;position:relative}
+.card-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg-2)}
+.card-img img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card-img img{transform:scale(1.06)}
+.card-tag{position:absolute;top:16px;left:16px;background:var(--white);font-size:10px;letter-spacing:.14em;padding:7px 14px;border-radius:30px;z-index:2}
+.card-zoom{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:26px;opacity:0;transition:.3s;z-index:2}
+.card:hover .card-zoom{opacity:1}
+.card-zoom span{background:rgba(44,39,33,.9);color:#fff;font-size:11px;letter-spacing:.12em;padding:10px 22px;border-radius:30px}
+.card-info{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 2px 0}
+.card-info h3{font-family:var(--serif);font-size:24px;font-weight:600}
+.card-info .en{font-size:10px;letter-spacing:.2em;color:var(--ink-soft);margin-top:4px}
+.price{font-family:var(--serif);font-size:22px;color:var(--accent-deep)}
+.products-note{text-align:center;margin-top:46px;color:var(--ink-soft);font-size:12px;letter-spacing:.08em}
+
+/* ---------- detail / logo focus ---------- */
+.detail{background:var(--bg-2)}
+.detail-in{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.detail-img{aspect-ratio:1;overflow:hidden;background:#eadfd2;position:relative}
+.detail-img img{transition:transform .8s}
+.detail-img:hover img{transform:scale(1.04)}
+.detail-copy h2{font-family:var(--serif);font-size:clamp(44px,5vw,66px);font-weight:500;line-height:1.06;margin-bottom:8px}
+.detail-copy h2 em{font-style:italic;color:var(--accent)}
+.feats{margin-top:38px;display:grid;gap:0}
+.feat{display:flex;gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.feat:last-child{border-bottom:1px solid var(--line)}
+.feat-n{font-family:var(--serif);font-size:22px;color:var(--accent);min-width:32px}
+.feat h4{font-size:15px;font-weight:600;letter-spacing:.04em;margin-bottom:4px}
+.feat p{font-size:13px;color:var(--ink-soft)}
+
+/* ---------- story ---------- */
+.story{text-align:center;padding:120px 0 100px}
+.story-quote{font-family:var(--serif);font-size:clamp(32px,4.4vw,56px);font-style:italic;font-weight:500;line-height:1.25;max-width:900px;margin:0 auto;color:var(--ink)}
+.story-quote b{color:var(--accent);font-style:normal;font-weight:600}
+.stats{display:flex;justify-content:center;gap:clamp(40px,8vw,110px);margin-top:70px;flex-wrap:wrap}
+.stat{min-width:130px}
+.stat .num{font-family:var(--serif);font-size:56px;color:var(--accent-deep);line-height:1}
+.stat .lbl{font-size:11px;letter-spacing:.18em;color:var(--ink-soft);margin-top:10px}
+
+/* ---------- newsletter ---------- */
+.news{background:var(--ink);color:#f7f1e8;text-align:center;padding:90px 0}
+.news h2{font-family:var(--serif);font-size:clamp(40px,5vw,62px);font-weight:500}
+.news h2 em{font-style:italic;color:#d7a58d}
+.news p{color:#c9bfb2;font-size:13px;margin:16px 0 34px}
+.news-form{display:flex;max-width:480px;margin:0 auto;gap:10px}
+.news-form input{flex:1;background:transparent;border:1px solid #6a6158;color:#fff;padding:15px 20px;border-radius:40px;font-family:var(--sans);font-size:13px;outline:none;transition:.3s}
+.news-form input:focus{border-color:#d7a58d}
+.news-form input::placeholder{color:#9a9086}
+.news-form button{background:#d7a58d;color:var(--ink);border:none;padding:15px 30px;border-radius:40px;font-size:12px;letter-spacing:.1em;cursor:pointer;transition:.3s;font-weight:600}
+.news-form button:hover{background:#fff}
+.news-msg{color:#d7a58d;font-size:12px;margin-top:16px;min-height:18px;letter-spacing:.06em}
+
+/* ---------- footer ---------- */
+.footer{padding:70px 0 34px}
+.foot-top{display:flex;justify-content:space-between;gap:60px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid var(--line)}
+.foot-brand{max-width:300px}
+.foot-brand .logo{font-size:30px;margin-bottom:18px}
+.foot-brand p{font-size:13px;color:var(--ink-soft);line-height:1.9}
+.foot-cols{display:flex;gap:clamp(50px,8vw,110px)}
+.foot-col h5{font-size:11px;letter-spacing:.2em;margin-bottom:20px;text-transform:uppercase}
+.foot-col a{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:12px;transition:.2s}
+.foot-col a:hover{color:var(--accent)}
+.foot-bot{display:flex;justify-content:space-between;padding-top:28px;font-size:11px;color:var(--ink-soft);letter-spacing:.06em;flex-wrap:wrap;gap:12px}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .nav-links,.bag{display:none}
+  .menu-btn{display:block}
+  .nav.open .nav-links{display:flex;position:absolute;top:78px;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;padding:10px 6vw 24px;border-bottom:1px solid var(--line)}
+  .nav.open .nav-links a{padding:14px 0;border-bottom:1px solid var(--line)}
+  .hero{grid-template-columns:1fr}
+  .hero-img{min-height:440px;order:-1}
+  .hero-copy{padding:56px 6vw 80px}
+  .hero h1{font-size:clamp(54px,13vw,90px)}
+  .products{grid-template-columns:repeat(2,1fr)}
+  .detail-in{grid-template-columns:1fr;gap:44px}
+  .detail-img{aspect-ratio:4/3}
+  .section{padding:80px 0}
+}
+@media(max-width:560px){
+  .products{grid-template-columns:1fr;gap:34px}
+  .card-img{aspect-ratio:4/4.6}
+  .news-form{flex-direction:column}
+  .stat .num{font-size:46px}
+  .foot-cols{flex-direction:column;gap:34px}
+  .announce span{margin:0 8px;font-size:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="announce"><span>全场满 ¥299 包邮</span>·<span>会员首单享 9 折</span>·<span>30 天无忧退换</span></div>
+
+<nav class="nav" id="nav">
+  <div class="container nav-in">
+    <a href="#top" class="logo">ZORI<b>X</b></a>
+    <div class="nav-links">
+      <a href="#top">首页</a>
+      <a href="#collection">产品系列</a>
+      <a href="#detail">工艺细节</a>
+      <a href="#story">品牌故事</a>
+      <a href="#newsletter">会员专享</a>
+    </div>
+    <div class="nav-right">
+      <span class="bag">购物袋 (0)</span>
+      <button class="menu-btn" id="menuBtn" aria-label="菜单"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <div class="eyebrow reveal">2026 春夏系列 · NEW ARRIVAL</div>
+    <h1 class="reveal">贴身的<br><em>高级感</em></h1>
+    <p class="hero-desc reveal">以极简线条与亲肤材质，重新定义日常舒适。ZORIX 相信，真正的好内衣，是穿上之后忘记它的存在——却处处感受到它的用心。</p>
+    <div class="hero-actions reveal">
+      <a href="#collection" class="btn">探索系列 <span class="arw">→</span></a>
+      <a href="#detail" class="btn btn-ghost">了解工艺</a>
+    </div>
+    <div class="hero-meta">COMFORT · CONFIDENCE · ZORIX</div>
+  </div>
+  <div class="hero-img">
+    <img src="assets/hero.png" alt="ZORIX 内衣模特，腰带处清晰可见 ZORIX 商标">
+    <div class="brand-stamp">ZORIX</div>
+  </div>
+</header>
+
+<div class="marquee">
+  <div class="marquee-in">
+    <span>COMFORT</span><span>CONFIDENCE</span><span>MINIMALISM</span><span>ZORIX</span>
+    <span>COMFORT</span><span>CONFIDENCE</span><span>MINIMALISM</span><span>ZORIX</span>
+  </div>
+</div>
+
+<section class="section" id="collection">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">THE COLLECTION</div>
+      <h2>为每一种<em>日常</em>而设计</h2>
+      <p>无痕、透气、恰到好处的支撑。每一件，都印有属于 ZORIX 的品质印记。</p>
+    </div>
+    <div class="products">
+      <div class="card reveal">
+        <div class="card-img">
+          <span class="card-tag">热销</span>
+          <img src="assets/bra-nude.png" alt="ZORIX 裸肤色无痕文胸，肩带印有清晰的 ZORIX 商标">
+          <div class="card-zoom"><span>查看细节</span></div>
+        </div>
+        <div class="card-info">
+          <div><h3>云感无痕文胸</h3><div class="en">SEAMLESS SOFT-CUP BRA</div></div>
+          <div class="price">¥ 269</div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="card-img">
+          <span class="card-tag">新品</span>
+          <img src="assets/panties-rose.png" alt="ZORIX 玫瑰粉高腰内裤，腰带印有清晰的大号 ZORIX 商标">
+          <div class="card-zoom"><span>查看细节</span></div>
+        </div>
+        <div class="card-info">
+          <div><h3>高腰亲肤内裤</h3><div class="en">HIGH-WAIST COMFORT PANTY</div></div>
+          <div class="price">¥ 159</div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="card-img">
+          <span class="card-tag">套装</span>
+          <img src="assets/set-cream.png" alt="ZORIX 奶油色内衣套装，上衣与腰带均印有清晰的 ZORIX 商标">
+          <div class="card-zoom"><span>查看细节</span></div>
+        </div>
+        <div class="card-info">
+          <div><h3>丝柔内衣套装</h3><div class="en">SILK TOUCH LINGERIE SET</div></div>
+          <div class="price">¥ 399</div>
+        </div>
+      </div>
+    </div>
+    <p class="products-note">▲ 产品图中的 ZORIX 商标均为实物印制效果，清晰可见</p>
+  </div>
+</section>
+
+<section class="section detail" id="detail">
+  <div class="container detail-in">
+    <div class="detail-img reveal">
+      <img src="assets/panties-rose.png" alt="ZORIX 商标印制细节特写，清晰可读">
+    </div>
+    <div class="detail-copy reveal">
+      <div class="eyebrow">CRAFTED WITH CARE</div>
+      <h2>看得见的<em>品质</em></h2>
+      <p style="color:var(--ink-soft);font-size:14px;margin-top:18px">从面料到印字，每一处细节都经得起近距离细看。腰带上的 ZORIX 商标采用环保水性油墨印制，柔软不刺激，久穿不脱落。</p>
+      <div class="feats">
+        <div class="feat"><span class="feat-n">01</span><div><h4>无痕贴合</h4><p>一片式剪裁，告别勒痕与尴尬线条</p></div></div>
+        <div class="feat"><span class="feat-n">02</span><div><h4>透气亲肤</h4><p>超细纤维面料，轻盈透气，整天干爽</p></div></div>
+        <div class="feat"><span class="feat-n">03</span><div><h4>稳定支撑</h4><p>符合人体工学的承托，自在无拘束</p></div></div>
+        <div class="feat"><span class="feat-n">04</span><div><h4>持久印字</h4><p>商标耐洗耐磨，始终保持清晰挺括</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="container">
+    <p class="story-quote reveal">“好的内衣，不该被看见，<br>却值得被<b>记住</b>。”</p>
+    <div class="stats">
+      <div class="stat reveal"><div class="num">20<span style="font-size:24px">+</span></div><div class="lbl">设计工艺</div></div>
+      <div class="stat reveal"><div class="num">50<span style="font-size:24px">k+</span></div><div class="lbl">满意顾客</div></div>
+      <div class="stat reveal"><div class="num">4.9<span style="font-size:24px">★</span></div><div class="lbl">用户评分</div></div>
+      <div class="stat reveal"><div class="num">30<span style="font-size:24px">天</span></div><div class="lbl">无忧退换</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="newsletter">
+  <div class="container reveal">
+    <h2>加入 <em>ZORIX</em> 私享圈</h2>
+    <p>订阅获取新品首发、专属折扣与会员礼遇</p>
+    <form class="news-form" id="newsForm">
+      <input type="email" placeholder="输入你的邮箱地址" required>
+      <button type="submit">立即订阅</button>
+    </form>
+    <div class="news-msg" id="newsMsg"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="logo">ZORI<b>X</b></div>
+        <p>贴身的高级感。<br>以极简设计与亲肤材质，陪伴你的每一天。</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col"><h5>探索</h5><a href="#collection">全部产品</a><a href="#collection">文胸</a><a href="#collection">内裤</a><a href="#detail">内衣套装</a></div>
+        <div class="foot-col"><h5>关于</h5><a href="#story">品牌故事</a><a href="#detail">工艺细节</a><a href="#newsletter">会员专享</a></div>
+        <div class="foot-col"><h5>服务</h5><a href="#">配送说明</a><a href="#">退换政策</a><a href="#">尺码指南</a><a href="#">联系我们</a></div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 ZORIX. 保留所有权利。</span>
+      <span>COMFORT · CONFIDENCE · ZORIX</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// 移动菜单
+const nav=document.getElementById('nav');
+document.getElementById('menuBtn').addEventListener('click',()=>nav.classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+// 滚动淡入
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3*0.07)+'s';io.observe(el)});
+
+// 订阅反馈
+document.getElementById('newsForm').addEventListener('submit',(e)=>{
+  e.preventDefault();
+  document.getElementById('newsMsg').textContent='✓ 订阅成功，欢迎加入 ZORIX 私享圈！';
+  e.target.reset();
+});
+</script>
+</body>
+</html>
